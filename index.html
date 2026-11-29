@@ -29,23 +29,13 @@
 
     header {
       background: linear-gradient(135deg, var(--judo-blue) 0%, #001D3D 100%);
-      color: #FFFFFF;
-      padding: 1rem 1.25rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 4px solid var(--judo-red);
+      color: #FFFFFF; padding: 1rem 1.25rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: sticky; top: 0; z-index: 100; border-bottom: 4px solid var(--judo-red);
     }
 
     .header-container {
-      max-width: 1050px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+      max-width: 1050px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
 
     .brand { display: flex; align-items: center; gap: 0.85rem; }
@@ -110,6 +100,10 @@
       background: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: 12px; padding: 1rem; margin-bottom: 1rem;
     }
 
+    .adult-box {
+      background: #F0F9FF; border: 1.5px solid #BAE6FD; border-radius: 14px; padding: 1.15rem; margin-top: 1.25rem;
+    }
+
     .minor-box {
       background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 14px; padding: 1.15rem; margin-top: 1.25rem;
     }
@@ -155,6 +149,7 @@
       text-align: center; padding: 1.4rem 1rem; font-size: 0.8rem; color: var(--text-muted);
       border-top: 1px solid var(--border); background: #FFFFFF; margin-top: 2rem;
     }
+    footer a { color: var(--judo-blue); font-weight: 600; text-decoration: none; }
 
     @media (max-width: 600px) {
       .nav-tabs { width: 100%; }
@@ -169,7 +164,12 @@
     <div class="header-container">
       <div class="brand">
         <div class="brand-logo-wrap">
-          <img src="logo.jpg" alt="ASOC JUDO LA GUAIRA" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23ffffff%22 stroke=%22%23003566%22 stroke-width=%224%22/><text x=%2250%22 y=%2255%22 font-size=%2214%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23003566%22>JUDO LG</text></svg>';">
+          <img
+            src="logo.jpg"
+            alt="ASOC JUDO LA GUAIRA"
+            data-fallback="1000006.jpg"
+            onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback='';}else{this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23ffffff%22 stroke=%22%23003566%22 stroke-width=%224%22/><text x=%2250%22 y=%2255%22 font-size=%2214%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23003566%22>JUDO LG</text></svg>';}"
+          >
         </div>
         <div class="brand-text">
           <h1>ASOC. JUDO LA GUAIRA</h1>
@@ -185,7 +185,6 @@
   </header>
 
   <main>
-    <!-- VISTA 1: REGISTRO ÚNICO (1 SOLA VEZ POR CORREO Y CÉDULA) -->
     <section id="view-registro" class="view-section active">
       <div class="hero-card">
         <h2>Registro Único de Judo — Estado La Guaira</h2>
@@ -193,7 +192,6 @@
       </div>
 
       <form id="judoForm" class="card">
-        <!-- CREACIÓN DE ACCESO ÚNICO -->
         <div class="section-title"><span class="section-dot"></span> 1. Cuenta de Acceso Único (No repetible)</div>
         <div class="account-box">
           <div class="form-grid">
@@ -208,7 +206,6 @@
           </div>
         </div>
 
-        <!-- TIPO DE PERFIL -->
         <div class="section-title"><span class="section-dot"></span> 2. Tipo de Afiliación</div>
         <div class="role-grid">
           <div class="role-option selected" onclick="selectRole('Atleta', this)">
@@ -230,7 +227,6 @@
         </div>
         <input type="hidden" id="tipoPerfil" value="Atleta" />
 
-        <!-- DATOS PERSONALES -->
         <div class="section-title"><span class="section-dot"></span> 3. Datos Personales</div>
         <div class="form-grid">
           <div class="form-group">
@@ -317,6 +313,23 @@
           </div>
         </div>
 
+        <!-- DOCUMENTO OBLIGATORIO PARA MAYORES DE EDAD -->
+        <div id="adultSection" class="adult-box hidden-section">
+          <strong style="color:#0369A1; font-size:0.96rem; display:block; margin-bottom:0.25rem;">
+            🪪 Mayor de Edad — Foto de Cédula Obligatoria
+          </strong>
+          <p style="font-size:0.82rem; color:#0C4A6E; margin-bottom:0.85rem;">
+            Adjunte una foto legible de su cédula de identidad.
+          </p>
+          <div class="form-grid">
+            <div class="doc-upload-card">
+              <label>Foto de Cédula del Afiliado <span class="req">*</span></label>
+              <div class="doc-preview" id="previewCedulaAdulto">Sin foto de cédula</div>
+              <input type="file" id="fotoCedulaAdultoInput" accept="image/*" onchange="handleImageUpload(event, 'cedulaPropia', 'previewCedulaAdulto')" />
+            </div>
+          </div>
+        </div>
+
         <!-- RECAUDOS OBLIGATORIOS PARA MENORES DE EDAD -->
         <div id="minorSection" class="minor-box hidden-section">
           <strong style="color:#92400E; font-size:0.96rem; display:block; margin-bottom:0.25rem;">
@@ -362,7 +375,6 @@
           </div>
         </div>
 
-        <!-- DATOS TÉCNICOS DE JUDO -->
         <div class="section-title"><span class="section-dot"></span> 4. Datos Técnicos y Club / Dojo</div>
         <div class="form-grid">
           <div class="form-group">
@@ -422,7 +434,6 @@
       </form>
     </section>
 
-    <!-- VISTA 2: MI FICHA (SOLO EL PROPIO USUARIO CON SU CORREO Y CLAVE) -->
     <section id="view-mificha" class="view-section">
       <div id="userLoginBox" class="card" style="max-width:440px; margin:1rem auto;">
         <div class="section-title"><span class="section-dot"></span> Ingresar a Mi Ficha</div>
@@ -437,7 +448,8 @@
           <label>Clave</label>
           <input type="password" id="loginPassword" placeholder="Su clave de acceso" />
         </div>
-        <button class="btn btn-blue" style="width:100%;" onclick="loginUsuario()">Ver Mi Registro</button>
+        <button class="btn btn-blue" style="width:100%;" id="btnVerRegistro" onclick="loginUsuario()">Ver Mi Registro</button>
+        <p id="userLoginMsg" style="color:var(--danger); font-size:0.82rem; margin-top:0.75rem;"></p>
       </div>
 
       <div id="userProfileCard" class="card hidden-section" style="max-width:560px; margin:1rem auto;">
@@ -456,7 +468,7 @@
 
   <footer>
     <strong>Asociación de Judo del Estado La Guaira (ASOC JUDO LA GUAIRA)</strong><br>
-    Sistema Oficial de Registro Único Deportivo • Estado La Guaira, Venezuela
+    Sistema Oficial de Registro Único Deportivo • Estado La Guaira, Venezuela • <a href="admin.html">Acceso Administración</a>
   </footer>
 
   <script type="module">
@@ -482,7 +494,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let uploadedDocs = { autorizacion: "", cedulaRep: "", cedulaMenor: "" };
+    let uploadedDocs = { cedulaPropia: "", autorizacion: "", cedulaRep: "", cedulaMenor: "" };
     let currentAgeNumber = null;
     let currentUserData = null;
 
@@ -504,7 +516,13 @@
 
     window.checkAge = function() {
       const dobVal = document.getElementById('fechaNacimiento').value;
-      if (!dobVal) { currentAgeNumber = null; return; }
+      if (!dobVal) {
+        currentAgeNumber = null;
+        document.getElementById('edadDisplay').value = '';
+        document.getElementById('adultSection').classList.add('hidden-section');
+        document.getElementById('minorSection').classList.add('hidden-section');
+        return;
+      }
       const dob = new Date(dobVal + "T00:00:00");
       const today = new Date();
       let age = today.getFullYear() - dob.getFullYear();
@@ -513,9 +531,12 @@
       currentAgeNumber = age;
       document.getElementById('edadDisplay').value = age >= 0 ? `${age} años` : '';
 
-      const minorBox = document.getElementById('minorSection');
       const isMinor = age >= 0 && age < 18;
-      minorBox.classList.toggle('hidden-section', !isMinor);
+      const isAdult = age >= 18;
+
+      document.getElementById('minorSection').classList.toggle('hidden-section', !isMinor);
+      document.getElementById('adultSection').classList.toggle('hidden-section', !isAdult);
+
       document.getElementById('repNombre').required = isMinor;
       document.getElementById('repCedula').required = isMinor;
       document.getElementById('repTelefono').required = isMinor;
@@ -543,7 +564,6 @@
       reader.readAsDataURL(file);
     };
 
-    // ENVÍO DEL REGISTRO ÚNICO
     document.getElementById('judoForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
@@ -557,6 +577,13 @@
       }
 
       const esMenor = currentAgeNumber !== null && currentAgeNumber < 18;
+      const esMayor = currentAgeNumber !== null && currentAgeNumber >= 18;
+
+      if (esMayor && !uploadedDocs.cedulaPropia) {
+        alert("Por ser mayor de edad, debe cargar la foto de su cédula de identidad.");
+        return;
+      }
+
       if (esMenor && (!uploadedDocs.autorizacion || !uploadedDocs.cedulaRep)) {
         alert("Por ser menor de edad, debe subir foto de la autorización de los padres y foto de cédula del representante.");
         return;
@@ -567,11 +594,9 @@
 
       let createdUser = null;
       try {
-        // 1. Crear cuenta única (Firebase rechaza automáticamente si el correo ya existe)
         const cred = await createUserWithEmailAndPassword(auth, email, password);
         createdUser = cred.user;
 
-        // 2. Verificar que el número de cédula no exista ya en Firestore
         const cedulaRef = doc(db, "cedulas_unicas", cedulaClean);
         const cedulaSnap = await getDoc(cedulaRef);
         if (cedulaSnap.exists()) {
@@ -619,13 +644,18 @@
           createdAt: serverTimestamp()
         };
 
-        // 3. Reservar cédula única y guardar ficha del usuario
         await setDoc(cedulaRef, { uid: createdUser.uid, correo: email });
         await setDoc(doc(db, "afiliados", createdUser.uid), fichaData);
 
         alert(`¡Registro exitoso! Su código es ${codigoUnico}. Ahora puede ver su ficha.`);
         this.reset();
-        uploadedDocs = { autorizacion: "", cedulaRep: "", cedulaMenor: "" };
+        uploadedDocs = { cedulaPropia: "", autorizacion: "", cedulaRep: "", cedulaMenor: "" };
+        document.getElementById('previewCedulaAdulto').innerHTML = "Sin foto de cédula";
+        document.getElementById('previewAutorizacion').innerHTML = "Sin foto";
+        document.getElementById('previewCedulaRep').innerHTML = "Sin foto";
+        document.getElementById('previewCedulaMenor').innerHTML = "Opcional";
+        document.getElementById('adultSection').classList.add('hidden-section');
+        document.getElementById('minorSection').classList.add('hidden-section');
         switchView('mificha');
       } catch (err) {
         if (createdUser) {
@@ -642,15 +672,27 @@
       }
     });
 
-    // INICIAR SESIÓN DEL USUARIO PARA VER SOLO SU FICHA
     window.loginUsuario = async function() {
       const email = document.getElementById('loginEmail').value.trim();
       const pass = document.getElementById('loginPassword').value;
-      if (!email || !pass) { alert("Ingrese correo y clave."); return; }
+      const msgEl = document.getElementById('userLoginMsg');
+      const btn = document.getElementById('btnVerRegistro');
+      msgEl.textContent = "";
+
+      if (!email || !pass) {
+        msgEl.textContent = "Ingrese su correo y clave.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Consultando...";
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (err) {
-        alert("Correo o clave incorrectos.");
+        msgEl.textContent = "No se pudo iniciar sesión. Verifique el correo, la clave o si ya completó su registro.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ver Mi Registro";
       }
     };
 
@@ -658,7 +700,6 @@
       await signOut(auth);
     };
 
-    // ELIMINAR SUS PROPIOS DATOS
     window.eliminarMiRegistro = async function() {
       const user = auth.currentUser;
       if (!user || !currentUserData) return;
@@ -687,6 +728,7 @@
     onAuthStateChanged(auth, async (user) => {
       const loginBox = document.getElementById('userLoginBox');
       const profileCard = document.getElementById('userProfileCard');
+      const msgEl = document.getElementById('userLoginMsg');
 
       if (!user) {
         loginBox.classList.remove('hidden-section');
@@ -695,31 +737,39 @@
         return;
       }
 
-      const snap = await getDoc(doc(db, "afiliados", user.uid));
-      if (!snap.exists()) {
+      try {
+        const snap = await getDoc(doc(db, "afiliados", user.uid));
+        if (!snap.exists()) {
+          loginBox.classList.remove('hidden-section');
+          profileCard.classList.add('hidden-section');
+          msgEl.textContent = "Esta cuenta aún no tiene una ficha registrada en afiliados.";
+          return;
+        }
+
+        currentUserData = snap.data();
+        msgEl.textContent = "";
+        loginBox.classList.add('hidden-section');
+        profileCard.classList.remove('hidden-section');
+
+        const d = currentUserData;
+        const badgeClass = d.estatus === 'Verificado' ? 'pill-verified' : 'pill-pending';
+        document.getElementById('userProfileContent').innerHTML = `
+          <div class="receipt-code">${d.codigo}</div>
+          <div class="receipt-row"><span>Estatus:</span><span><span class="pill ${badgeClass}">${d.estatus}</span></span></div>
+          <div class="receipt-row"><span>Afiliado:</span><span>${d.nombres} ${d.apellidos}</span></div>
+          <div class="receipt-row"><span>Cédula:</span><span>${d.nacionalidad}-${d.cedula}</span></div>
+          <div class="receipt-row"><span>Correo:</span><span>${d.correo}</span></div>
+          <div class="receipt-row"><span>Perfil:</span><span>${d.perfil}</span></div>
+          <div class="receipt-row"><span>Club / Sensei:</span><span>${d.club} (${d.entrenador})</span></div>
+          <div class="receipt-row"><span>Grado:</span><span>${d.grado}</span></div>
+          <div class="receipt-row"><span>Parroquia:</span><span>${d.parroquia}</span></div>
+          <div class="receipt-row"><span>Teléfono:</span><span>${d.telefono}</span></div>
+        `;
+      } catch (err) {
         loginBox.classList.remove('hidden-section');
         profileCard.classList.add('hidden-section');
-        return;
+        msgEl.textContent = "Error al leer su ficha en Firestore. Verifique que las reglas estén publicadas.";
       }
-
-      currentUserData = snap.data();
-      loginBox.classList.add('hidden-section');
-      profileCard.classList.remove('hidden-section');
-
-      const d = currentUserData;
-      const badgeClass = d.estatus === 'Verificado' ? 'pill-verified' : 'pill-pending';
-      document.getElementById('userProfileContent').innerHTML = `
-        <div class="receipt-code">${d.codigo}</div>
-        <div class="receipt-row"><span>Estatus:</span><span><span class="pill ${badgeClass}">${d.estatus}</span></span></div>
-        <div class="receipt-row"><span>Afiliado:</span><span>${d.nombres} ${d.apellidos}</span></div>
-        <div class="receipt-row"><span>Cédula:</span><span>${d.nacionalidad}-${d.cedula}</span></div>
-        <div class="receipt-row"><span>Correo:</span><span>${d.correo}</span></div>
-        <div class="receipt-row"><span>Perfil:</span><span>${d.perfil}</span></div>
-        <div class="receipt-row"><span>Club / Sensei:</span><span>${d.club} (${d.entrenador})</span></div>
-        <div class="receipt-row"><span>Grado:</span><span>${d.grado}</span></div>
-        <div class="receipt-row"><span>Parroquia:</span><span>${d.parroquia}</span></div>
-        <div class="receipt-row"><span>Teléfono:</span><span>${d.telefono}</span></div>
-      `;
     });
   </script>
 </body>
