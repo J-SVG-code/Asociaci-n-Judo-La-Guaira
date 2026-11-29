@@ -13,6 +13,7 @@
       --judo-red: #D90429;
       --judo-blue: #003566;
       --judo-blue-light: #00509D;
+      --judo-gold: #FFB703;
       --bg-main: #F4F6F9;
       --bg-card: #FFFFFF;
       --text-main: #1E293B;
@@ -34,7 +35,7 @@
     }
 
     .header-container {
-      max-width: 1050px; margin: 0 auto; display: flex; align-items: center;
+      max-width: 1150px; margin: 0 auto; display: flex; align-items: center;
       justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
 
@@ -54,7 +55,7 @@
     }
     .nav-btn.active { background: #FFFFFF; color: var(--judo-blue); }
 
-    main { max-width: 1050px; width: 100%; margin: 1.5rem auto; padding: 0 1rem; flex: 1; }
+    main { max-width: 1150px; width: 100%; margin: 1.5rem auto; padding: 0 1rem; flex: 1; }
     .view-section { display: none; animation: fadeIn 0.25s ease; }
     .view-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -107,7 +108,7 @@
     .minor-box {
       background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 14px; padding: 1.15rem; margin-top: 1.25rem;
     }
-    .hidden-section { display: none; }
+    .hidden-section { display: none !important; }
 
     .doc-upload-card {
       border: 1.5px dashed #CBD5E1; border-radius: 12px; padding: 0.85rem; background: #FFFFFF;
@@ -129,6 +130,7 @@
     .btn-blue { background: var(--judo-blue); color: #FFFFFF; }
     .btn-danger { background: var(--danger); color: #FFFFFF; }
     .btn-outline { background: #FFFFFF; border: 1.5px solid var(--border); color: var(--text-main); }
+    .btn-sm { padding: 0.42rem 0.75rem; font-size: 0.78rem; }
 
     .receipt-code {
       background: #EFF6FF; border: 1.5px dashed var(--judo-blue); color: var(--judo-blue);
@@ -144,12 +146,54 @@
     .pill { display: inline-block; padding: 0.24rem 0.65rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
     .pill-pending { background: #FEF3C7; color: #B45309; }
     .pill-verified { background: #D1FAE5; color: #065F46; }
+    .pill-minor { background: #FCE7F3; color: #9D174D; }
+
+    .verify-banner {
+      background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E;
+      padding: 0.75rem 0.9rem; border-radius: 10px; font-size: 0.83rem; margin-bottom: 0.9rem;
+    }
+
+    /* Estilos del panel de administración integrado */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
+    .stat-card {
+      background: #FFFFFF; padding: 1rem; border-radius: 12px; box-shadow: var(--shadow); border-top: 4px solid var(--judo-blue);
+    }
+    .stat-card.red { border-top-color: var(--judo-red); }
+    .stat-card.gold { border-top-color: var(--judo-gold); }
+    .stat-card.green { border-top-color: var(--success); }
+    .stat-card span { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .stat-card strong { display: block; font-size: 1.65rem; margin-top: 0.2rem; }
+
+    .toolbar { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    .toolbar input, .toolbar select { max-width: 230px; padding: 0.55rem 0.8rem; font-size: 0.85rem; }
+
+    .table-responsive { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: #FFFFFF; }
+    th { background: #F8FAFC; color: var(--judo-blue); font-weight: 700; text-align: left; padding: 0.8rem; white-space: nowrap; }
+    td { padding: 0.75rem 0.8rem; border-top: 1px solid var(--border); vertical-align: middle; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 200;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; border-radius: 16px;
+    }
+    .modal-header {
+      background: var(--judo-blue); color: #FFFFFF; padding: 1rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--judo-red);
+    }
+    .modal-body { padding: 1.25rem; }
+    .detail-row { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid #F1F5F9; font-size: 0.88rem; }
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .doc-item { border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem; text-align: center; background: #F8FAFC; }
+    .doc-item img { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; margin-bottom: 0.35rem; }
 
     footer {
       text-align: center; padding: 1.4rem 1rem; font-size: 0.8rem; color: var(--text-muted);
       border-top: 1px solid var(--border); background: #FFFFFF; margin-top: 2rem;
     }
-    footer a { color: var(--judo-blue); font-weight: 600; text-decoration: none; }
 
     @media (max-width: 600px) {
       .nav-tabs { width: 100%; }
@@ -185,10 +229,11 @@
   </header>
 
   <main>
+    <!-- VISTA 1: NUEVO REGISTRO -->
     <section id="view-registro" class="view-section active">
       <div class="hero-card">
         <h2>Registro Único de Judo — Estado La Guaira</h2>
-        <p>Cada persona puede registrarse <strong>una sola vez</strong>. Cree su acceso con correo y clave para que luego pueda consultar o eliminar únicamente su propia ficha.</p>
+        <p>Cada persona puede registrarse <strong>una sola vez</strong>. Al enviar el formulario se enviará un enlace a su correo para confirmar que es suyo y así poder consultar o eliminar únicamente su propia ficha.</p>
       </div>
 
       <form id="judoForm" class="card">
@@ -196,7 +241,7 @@
         <div class="account-box">
           <div class="form-grid">
             <div class="form-group">
-              <label>Correo Electrónico (Único) <span class="req">*</span></label>
+              <label>Correo Electrónico (Único, se enviará confirmación) <span class="req">*</span></label>
               <input type="email" id="correo" placeholder="correo@gmail.com" required />
             </div>
             <div class="form-group">
@@ -313,7 +358,6 @@
           </div>
         </div>
 
-        <!-- DOCUMENTO OBLIGATORIO PARA MAYORES DE EDAD -->
         <div id="adultSection" class="adult-box hidden-section">
           <strong style="color:#0369A1; font-size:0.96rem; display:block; margin-bottom:0.25rem;">
             🪪 Mayor de Edad — Foto de Cédula Obligatoria
@@ -330,7 +374,6 @@
           </div>
         </div>
 
-        <!-- RECAUDOS OBLIGATORIOS PARA MENORES DE EDAD -->
         <div id="minorSection" class="minor-box hidden-section">
           <strong style="color:#92400E; font-size:0.96rem; display:block; margin-bottom:0.25rem;">
             ⚠️ Menor de Edad — Datos del Representante y Fotos Obligatorias
@@ -430,15 +473,16 @@
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary" id="submitBtn">Completar Registro Único</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Completar Registro y Enviar Confirmación</button>
       </form>
     </section>
 
+    <!-- VISTA 2: MI FICHA (AFILIADO) O PANEL COMPLETO (ADMINISTRADORA) -->
     <section id="view-mificha" class="view-section">
       <div id="userLoginBox" class="card" style="max-width:440px; margin:1rem auto;">
-        <div class="section-title"><span class="section-dot"></span> Ingresar a Mi Ficha</div>
+        <div class="section-title"><span class="section-dot"></span> Consultar Mi Ficha</div>
         <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1rem;">
-          Inicie sesión con el correo y la clave que creó al registrarse. Solo podrá ver o eliminar sus propios datos.
+          Ingrese su correo electrónico y clave para ver o eliminar su registro.
         </p>
         <div class="form-group" style="margin-bottom:0.85rem;">
           <label>Correo Electrónico</label>
@@ -452,10 +496,17 @@
         <p id="userLoginMsg" style="color:var(--danger); font-size:0.82rem; margin-top:0.75rem;"></p>
       </div>
 
+      <!-- FICHA DEL AFILIADO -->
       <div id="userProfileCard" class="card hidden-section" style="max-width:560px; margin:1rem auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
           <h3 style="color:var(--judo-blue);">Mi Ficha de Afiliación</h3>
           <button class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="logoutUsuario()">Cerrar Sesión</button>
+        </div>
+        <div id="emailVerifyNotice" class="verify-banner hidden-section">
+          Su correo aún no está confirmado. Revise su bandeja de entrada o spam y abra el enlace de verificación enviado por el sistema.
+          <div style="margin-top:0.5rem;">
+            <button class="btn btn-outline" style="padding:0.35rem 0.7rem; font-size:0.78rem;" onclick="reenviarVerificacion()">Reenviar correo de confirmación</button>
+          </div>
         </div>
         <div id="userProfileContent"></div>
         <div style="margin-top:1.25rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
@@ -463,22 +514,91 @@
           <button class="btn btn-danger" style="flex:1;" onclick="eliminarMiRegistro()">Eliminar Mis Datos</button>
         </div>
       </div>
+
+      <!-- PANEL DE ADMINISTRACIÓN (SOLO beagnyleon@gmail.com) -->
+      <div id="adminPanelBox" class="hidden-section">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; border-left:6px solid var(--judo-red);">
+          <div>
+            <h2 style="color:var(--judo-blue); font-size:1.15rem;">Panel de Administración — ASOC. JUDO LA GUAIRA</h2>
+            <small style="color:var(--text-muted);">Sesión activa: <strong>beagnyleon@gmail.com</strong></small>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-blue btn-sm" onclick="exportarExcel()">📥 Exportar Excel (CSV)</button>
+            <button class="btn btn-outline btn-sm" onclick="logoutUsuario()">Cerrar Sesión</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>Total Registrados</span><strong id="stTotal">0</strong></div>
+          <div class="stat-card red"><span>Atletas</span><strong id="stAtletas">0</strong></div>
+          <div class="stat-card gold"><span>Menores de Edad</span><strong id="stMenores">0</strong></div>
+          <div class="stat-card green"><span>Verificados</span><strong id="stVerificados">0</strong></div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <input type="text" id="qSearch" placeholder="Buscar cédula, nombre, club..." oninput="renderTabla()" />
+            <select id="qPerfil" onchange="renderTabla()">
+              <option value="">Todos los perfiles</option>
+              <option value="Atleta">Atletas</option>
+              <option value="Entrenador / Sensei">Entrenadores</option>
+              <option value="Árbitro">Árbitros</option>
+              <option value="Club / Dojo">Clubes</option>
+            </select>
+            <select id="qEstatus" onchange="renderTabla()">
+              <option value="">Todos los estatus</option>
+              <option value="Pendiente">Pendientes</option>
+              <option value="Verificado">Verificados</option>
+            </select>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Afiliado</th>
+                  <th>Cédula</th>
+                  <th>Perfil / Edad</th>
+                  <th>Club / Sensei</th>
+                  <th>Grado / Peso</th>
+                  <th>Estatus</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
+  <!-- MODAL DETALLE Y DOCUMENTOS PARA ADMINISTRACIÓN -->
+  <div class="modal-backdrop" id="fichaModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalHeaderTitle" style="font-size:1rem;">Detalle del Registro</h3>
+        <button onclick="cerrarModal()" style="background:none; border:none; color:#fff; font-size:1.3rem; cursor:pointer;">✕</button>
+      </div>
+      <div class="modal-body" id="modalBodyContent"></div>
+    </div>
+  </div>
+
   <footer>
     <strong>Asociación de Judo del Estado La Guaira (ASOC JUDO LA GUAIRA)</strong><br>
-    Sistema Oficial de Registro Único Deportivo • Estado La Guaira, Venezuela • <a href="admin.html">Acceso Administración</a>
+    Sistema Oficial de Registro Único Deportivo • Estado La Guaira, Venezuela
   </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import {
-      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      signOut, onAuthStateChanged, deleteUser
+      getAuth, createUserWithEmailAndPassword, sendEmailVerification,
+      signInWithEmailAndPassword, signOut, onAuthStateChanged, deleteUser
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+      collection, onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -490,6 +610,7 @@
       appId: "1:102326876246:web:41a02089147e25178963f7"
     };
 
+    const ADMIN_EMAIL = "beagnyleon@gmail.com";
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -497,6 +618,8 @@
     let uploadedDocs = { cedulaPropia: "", autorizacion: "", cedulaRep: "", cedulaMenor: "" };
     let currentAgeNumber = null;
     let currentUserData = null;
+    let listaAfiliados = [];
+    let unsubscribeSnapshot = null;
 
     window.switchView = function(view) {
       document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
@@ -603,9 +726,11 @@
           await deleteUser(createdUser);
           alert(`La cédula ${cedulaClean} ya se encuentra registrada en el sistema. No se permiten registros duplicados.`);
           btn.disabled = false;
-          btn.textContent = "Completar Registro Único";
+          btn.textContent = "Completar Registro y Enviar Confirmación";
           return;
         }
+
+        await sendEmailVerification(createdUser);
 
         const codigoUnico = `JLG-${new Date().getFullYear()}-${cedulaClean.slice(-4)}-${Math.floor(100 + Math.random() * 900)}`;
         const perfil = document.getElementById('tipoPerfil').value;
@@ -614,6 +739,7 @@
           uid: createdUser.uid,
           codigo: codigoUnico,
           correo: email,
+          correoVerificado: false,
           perfil: perfil,
           nacionalidad: document.getElementById('nacionalidad').value,
           cedula: cedulaClean,
@@ -647,7 +773,7 @@
         await setDoc(cedulaRef, { uid: createdUser.uid, correo: email });
         await setDoc(doc(db, "afiliados", createdUser.uid), fichaData);
 
-        alert(`¡Registro exitoso! Su código es ${codigoUnico}. Ahora puede ver su ficha.`);
+        alert(`¡Registro guardado! Código: ${codigoUnico}. Se envió un enlace de confirmación a ${email} (revise también spam).`);
         this.reset();
         uploadedDocs = { cedulaPropia: "", autorizacion: "", cedulaRep: "", cedulaMenor: "" };
         document.getElementById('previewCedulaAdulto').innerHTML = "Sin foto de cédula";
@@ -668,9 +794,20 @@
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "Completar Registro Único";
+        btn.textContent = "Completar Registro y Enviar Confirmación";
       }
     });
+
+    window.reenviarVerificacion = async function() {
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        await sendEmailVerification(user);
+        alert("Se reenvió el correo de confirmación.");
+      } catch (err) {
+        alert("Espere un momento antes de reenviar.");
+      }
+    };
 
     window.loginUsuario = async function() {
       const email = document.getElementById('loginEmail').value.trim();
@@ -685,11 +822,12 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "Consultando...";
+      btn.textContent = "Ingresando...";
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        await cred.user.reload();
       } catch (err) {
-        msgEl.textContent = "No se pudo iniciar sesión. Verifique el correo, la clave o si ya completó su registro.";
+        msgEl.textContent = "Correo o clave incorrectos.";
       } finally {
         btn.disabled = false;
         btn.textContent = "Ver Mi Registro";
@@ -697,6 +835,10 @@
     };
 
     window.logoutUsuario = async function() {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
       await signOut(auth);
     };
 
@@ -725,18 +867,178 @@
       }
     };
 
+    // FUNCIONES DE ADMINISTRACIÓN (SOLO beagnyleon@gmail.com)
+    window.renderTabla = function() {
+      const search = document.getElementById('qSearch').value.toLowerCase();
+      const perfil = document.getElementById('qPerfil').value;
+      const estatus = document.getElementById('qEstatus').value;
+
+      document.getElementById('stTotal').textContent = listaAfiliados.length;
+      document.getElementById('stAtletas').textContent = listaAfiliados.filter(a => a.perfil === 'Atleta').length;
+      document.getElementById('stMenores').textContent = listaAfiliados.filter(a => a.esMenor).length;
+      document.getElementById('stVerificados').textContent = listaAfiliados.filter(a => a.estatus === 'Verificado').length;
+
+      const filtrados = listaAfiliados.filter(a => {
+        const txt = `${a.nombres} ${a.apellidos} ${a.cedula} ${a.club} ${a.codigo}`.toLowerCase();
+        return txt.includes(search) && (!perfil || a.perfil === perfil) && (!estatus || a.estatus === estatus);
+      });
+
+      const tbody = document.getElementById('tablaBody');
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:1.5rem; color:var(--text-muted);">No hay registros.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(a => `
+        <tr>
+          <td><strong>${a.codigo}</strong></td>
+          <td>
+            <div style="font-weight:700;">${a.nombres} ${a.apellidos}</div>
+            <small style="color:var(--text-muted);">${a.parroquia} • ${a.telefono}</small>
+          </td>
+          <td>${a.nacionalidad}-${a.cedula}</td>
+          <td>
+            ${a.perfil}
+            ${a.esMenor ? `<br><span class="pill pill-minor">Menor (${a.edad})</span>` : `<br><small>${a.edad || ''}</small>`}
+          </td>
+          <td>${a.club}<br><small style="color:var(--text-muted);">Sensei: ${a.entrenador}</small></td>
+          <td>${a.grado}<br><small>${a.divisionPeso !== 'N/A' ? a.divisionPeso : ''}</small></td>
+          <td><span class="pill ${a.estatus === 'Verificado' ? 'pill-verified' : 'pill-pending'}">${a.estatus}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="verFicha('${a.id}')">Ver / Docs</button>
+            <button class="btn btn-blue btn-sm" onclick="cambiarEstatus('${a.id}', '${a.estatus}')">
+              ${a.estatus === 'Verificado' ? 'Pendiente' : 'Validar'}
+            </button>
+            <button class="btn btn-outline btn-sm" style="color:var(--danger);" onclick="borrarRegistro('${a.id}', '${a.cedula}')">✕</button>
+          </td>
+        </tr>
+      `).join('');
+    };
+
+    window.verFicha = function(id) {
+      const a = listaAfiliados.find(item => item.id === id);
+      if (!a) return;
+
+      document.getElementById('modalHeaderTitle').textContent = `${a.codigo} — ${a.nombres} ${a.apellidos}`;
+
+      let docsHtml = '';
+      if (a.documentos && (a.documentos.cedulaPropia || a.documentos.autorizacion || a.documentos.cedulaRep || a.documentos.cedulaMenor)) {
+        docsHtml = `<div style="margin-top:1rem;"><strong style="color:var(--judo-blue); font-size:0.88rem;">Documentos Adjuntos:</strong><div class="docs-grid">`;
+        if (a.documentos.cedulaPropia) {
+          docsHtml += `<div class="doc-item"><a href="${a.documentos.cedulaPropia}" target="_blank"><img src="${a.documentos.cedulaPropia}"></a><small>Cédula Afiliado</small></div>`;
+        }
+        if (a.documentos.autorizacion) {
+          docsHtml += `<div class="doc-item"><a href="${a.documentos.autorizacion}" target="_blank"><img src="${a.documentos.autorizacion}"></a><small>Autorización Padres</small></div>`;
+        }
+        if (a.documentos.cedulaRep) {
+          docsHtml += `<div class="doc-item"><a href="${a.documentos.cedulaRep}" target="_blank"><img src="${a.documentos.cedulaRep}"></a><small>Cédula Representante</small></div>`;
+        }
+        if (a.documentos.cedulaMenor) {
+          docsHtml += `<div class="doc-item"><a href="${a.documentos.cedulaMenor}" target="_blank"><img src="${a.documentos.cedulaMenor}"></a><small>Cédula Menor</small></div>`;
+        }
+        docsHtml += `</div></div>`;
+      }
+
+      document.getElementById('modalBodyContent').innerHTML = `
+        <div class="detail-row"><span>Cédula:</span><strong>${a.nacionalidad}-${a.cedula}</strong></div>
+        <div class="detail-row"><span>Correo:</span><strong>${a.correo}</strong></div>
+        <div class="detail-row"><span>Edad / Sangre:</span><strong>${a.edad} • ${a.tipoSangre}</strong></div>
+        <div class="detail-row"><span>Perfil:</span><strong>${a.perfil}</strong></div>
+        <div class="detail-row"><span>Club / Sensei:</span><strong>${a.club} / ${a.entrenador}</strong></div>
+        <div class="detail-row"><span>Grado / Peso:</span><strong>${a.grado} / ${a.divisionPeso}</strong></div>
+        <div class="detail-row"><span>Categoría:</span><strong>${a.categoriaEdad}</strong></div>
+        <div class="detail-row"><span>Parroquia / Dir:</span><strong>${a.parroquia} - ${a.direccion}</strong></div>
+        <div class="detail-row"><span>Condición Médica:</span><strong>${a.condicionMedica}</strong></div>
+        ${a.esMenor ? `
+          <div class="detail-row"><span>Representante:</span><strong>${a.representante?.nombre} (${a.representante?.cedula})</strong></div>
+          <div class="detail-row"><span>Tel. Representante:</span><strong>${a.representante?.telefono}</strong></div>
+        ` : ''}
+        ${docsHtml}
+      `;
+      document.getElementById('fichaModal').classList.add('open');
+    };
+
+    window.cerrarModal = function() {
+      document.getElementById('fichaModal').classList.remove('open');
+    };
+
+    window.cambiarEstatus = async function(id, actual) {
+      const nuevo = actual === 'Verificado' ? 'Pendiente' : 'Verificado';
+      await updateDoc(doc(db, "afiliados", id), { estatus: nuevo });
+    };
+
+    window.borrarRegistro = async function(id, cedula) {
+      if (!confirm("¿Eliminar este registro de la base de datos?")) return;
+      await deleteDoc(doc(db, "afiliados", id));
+      if (cedula) {
+        await deleteDoc(doc(db, "cedulas_unicas", cedula));
+      }
+    };
+
+    window.exportarExcel = function() {
+      if (listaAfiliados.length === 0) { alert("No hay datos para exportar."); return; }
+      const headers = [
+        "Codigo", "Perfil", "Nacionalidad", "Cedula", "Nombres", "Apellidos",
+        "Fecha_Nacimiento", "Edad", "Es_Menor", "Sexo", "Telefono", "Correo",
+        "Parroquia", "Direccion", "Tipo_Sangre", "Club", "Sensei", "Grado",
+        "Categoria", "Peso", "Condicion_Medica", "Rep_Nombre", "Rep_Cedula",
+        "Rep_Telefono", "Estatus", "Fecha_Registro"
+      ];
+      const rows = listaAfiliados.map(a => [
+        a.codigo, a.perfil, a.nacionalidad, a.cedula, a.nombres, a.apellidos,
+        a.fechaNacimiento, a.edad, a.esMenor ? "Si" : "No", a.sexo, a.telefono, a.correo,
+        a.parroquia, a.direccion, a.tipoSangre, a.club, a.entrenador, a.grado,
+        a.categoriaEdad, a.divisionPeso, a.condicionMedica,
+        a.representante?.nombre || '', a.representante?.cedula || '',
+        a.representante?.telefono || '', a.estatus, a.fechaRegistro
+      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(","));
+
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Registro_Unico_Judo_La_Guaira_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    };
+
     onAuthStateChanged(auth, async (user) => {
       const loginBox = document.getElementById('userLoginBox');
       const profileCard = document.getElementById('userProfileCard');
+      const adminBox = document.getElementById('adminPanelBox');
+      const verifyNotice = document.getElementById('emailVerifyNotice');
       const msgEl = document.getElementById('userLoginMsg');
+
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
 
       if (!user) {
         loginBox.classList.remove('hidden-section');
         profileCard.classList.add('hidden-section');
+        adminBox.classList.add('hidden-section');
         currentUserData = null;
         return;
       }
 
+      // Si quien inicia sesión es la administradora, mostrar panel completo
+      if (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        loginBox.classList.add('hidden-section');
+        profileCard.classList.add('hidden-section');
+        adminBox.classList.remove('hidden-section');
+
+        const q = query(collection(db, "afiliados"), orderBy("createdAt", "desc"));
+        unsubscribeSnapshot = onSnapshot(q, (snapshot) => {
+          listaAfiliados = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderTabla();
+        });
+        return;
+      }
+
+      // Si es un afiliado normal, mostrar solo su propia ficha
+      adminBox.classList.add('hidden-section');
       try {
         const snap = await getDoc(doc(db, "afiliados", user.uid));
         if (!snap.exists()) {
@@ -750,11 +1052,13 @@
         msgEl.textContent = "";
         loginBox.classList.add('hidden-section');
         profileCard.classList.remove('hidden-section');
+        verifyNotice.classList.toggle('hidden-section', user.emailVerified);
 
         const d = currentUserData;
         const badgeClass = d.estatus === 'Verificado' ? 'pill-verified' : 'pill-pending';
         document.getElementById('userProfileContent').innerHTML = `
           <div class="receipt-code">${d.codigo}</div>
+          <div class="receipt-row"><span>Correo Confirmado:</span><span>${user.emailVerified ? 'Sí' : 'Pendiente'}</span></div>
           <div class="receipt-row"><span>Estatus:</span><span><span class="pill ${badgeClass}">${d.estatus}</span></span></div>
           <div class="receipt-row"><span>Afiliado:</span><span>${d.nombres} ${d.apellidos}</span></div>
           <div class="receipt-row"><span>Cédula:</span><span>${d.nacionalidad}-${d.cedula}</span></div>
